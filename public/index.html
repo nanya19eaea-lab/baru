@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JECCGURLVAN CAFFE — Order Online</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --gold:#d7aa55;
+ --gold2:#f5d78a;
+ --gold3:#8c6222;
+ --black:#050505;
+ --dark:#0c0c0c;
+ --card:#131313;
+ --line:rgba(215,170,85,.2);
+ --text:#fff;
+ --muted:#999;
+ --green:#25d366;
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
+body{
+ background:
+ radial-gradient(circle at 50% 0%,rgba(215,170,85,.08),transparent 30%),
+ #050505;
+ color:#fff;
+ font-family:"DM Sans",sans-serif;
+}
+
+button,
+input,
+select,
+textarea{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+}
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+.container{
+ width:min(1200px,92%);
+ margin:auto;
+}
+
+/* NAVBAR */
+
+.nav{
+ position:fixed;
+ top:0;
+ left:0;
+ right:0;
+ z-index:1000;
+ padding:16px 0;
+ transition:.3s;
+}
+
+.nav.scrolled{
+ background:rgba(5,5,5,.95);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+
+.nav-inner{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.logo{
+ font-family:"Playfair Display",serif;
+ font-weight:800;
+ font-size:24px;
+}
+
+.logo span{
+ color:var(--gold2);
+}
+
+.nav-links{
+ display:flex;
+ gap:28px;
+ align-items:center;
+}
+
+.nav-links a{
+ color:#ddd;
+ font-size:14px;
+}
+
+.nav-links a:hover{
+ color:var(--gold2);
+}
+
+.cart-button{
+ border:1px solid var(--gold);
+ background:rgba(215,170,85,.08);
+ color:var(--gold2);
+ border-radius:30px;
+ padding:11px 18px;
+}
+
+.cart-count{
+ background:#fff;
+ color:#111;
+ padding:2px 7px;
+ border-radius:20px;
+ font-size:11px;
+ margin-left:5px;
+}
+
+.menu-toggle{
+ display:none;
+ background:#111;
+ border:1px solid var(--line);
+ color:white;
+ width:42px;
+ height:42px;
+ border-radius:10px;
+}
+
+/* HERO */
+
+.hero{
+ min-height:720px;
+ display:flex;
+ align-items:center;
+ padding-top:100px;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.5)),
+ url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85")
+ center/cover;
+}
+
+.hero-content{
+ max-width:720px;
+}
+
+.eyebrow{
+ color:var(--gold2);
+ text-transform:uppercase;
+ letter-spacing:4px;
+ font-size:12px;
+ font-weight:800;
+ margin-bottom:18px;
+}
+
+.hero h1{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(52px,8vw,92px);
+ line-height:.98;
+ margin-bottom:25px;
+}
+
+.hero h1 span{
+ color:var(--gold2);
+}
+
+.hero p{
+ color:#c1c1c1;
+ line-height:1.8;
+ max-width:620px;
+ margin-bottom:30px;
+}
+
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ min-height:50px;
+ padding:0 24px;
+ border-radius:9px;
+ border:0;
+ font-weight:800;
+ transition:.3s;
+}
+
+.btn-gold{
+ color:#090909;
+ background:linear-gradient(135deg,#f5d78a,#b78332);
+}
+
+.btn-gold:hover{
+ transform:translateY(-3px);
+ box-shadow:0 15px 35px rgba(215,170,85,.25);
+}
+
+.btn-outline{
+ border:1px solid var(--line);
+ color:#fff;
+ background:rgba(255,255,255,.04);
+ margin-left:8px;
+}
+
+/* SECTION */
+
+section{
+ padding:90px 0;
+}
+
+.section-title{
+ text-align:center;
+ margin-bottom:45px;
+}
+
+.section-title h2{
+ font-family:"Playfair Display",serif;
+ font-size:50px;
+}
+
+.section-title p{
+ color:var(--muted);
+ margin-top:10px;
+}
+
+/* CATEGORIES */
+
+.category-bar{
+ display:flex;
+ gap:9px;
+ overflow:auto;
+ padding-bottom:10px;
+ margin-bottom:30px;
+ scrollbar-width:none;
+}
+
+.category-bar::-webkit-scrollbar{
+ display:none;
+}
+
+.category{
+ white-space:nowrap;
+ border:1px solid var(--line);
+ background:#111;
+ color:#aaa;
+ padding:10px 17px;
+ border-radius:30px;
+}
+
+.category.active,
+.category:hover{
+ background:var(--gold);
+ color:#090909;
+}
+
+/* SEARCH */
+
+.search-box{
+ display:flex;
+ gap:10px;
+ margin-bottom:25px;
+}
+
+.search-box input{
+ width:100%;
+ background:#111;
+ color:#fff;
+ border:1px solid var(--line);
+ padding:14px 17px;
+ border-radius:10px;
+ outline:none;
+}
+
+.search-box input:focus{
+ border-color:var(--gold);
+}
+
+/* MENU */
+
+.menu-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+
+.food-card{
+ background:linear-gradient(145deg,#171717,#0d0d0d);
+ border:1px solid rgba(255,255,255,.07);
+ border-radius:15px;
+ overflow:hidden;
+ transition:.3s;
+ position:relative;
+}
+
+.food-card:hover{
+ transform:translateY(-6px);
+ border-color:var(--line);
+}
+
+.food-img{
+ height:190px;
+ position:relative;
+ overflow:hidden;
+}
+
+.food-img img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+
+.food-card:hover img{
+ transform:scale(1.07);
+}
+
+.badge{
+ position:absolute;
+ left:10px;
+ top:10px;
+ background:var(--gold);
+ color:#111;
+ font-size:10px;
+ font-weight:800;
+ padding:6px 9px;
+ border-radius:20px;
+}
+
+.food-info{
+ padding:16px;
+}
+
+.food-info h3{
+ font-family:"Playfair Display",serif;
+ font-size:20px;
+ margin-bottom:5px;
+}
+
+.food-info p{
+ color:#888;
+ font-size:12px;
+ line-height:1.5;
+ min-height:38px;
+}
+
+.food-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-top:15px;
+}
+
+.price{
+ color:var(--gold2);
+ font-weight:800;
+}
+
+.add-btn{
+ width:38px;
+ height:38px;
+ border-radius:10px;
+ border:1px solid var(--gold);
+ background:rgba(215,170,85,.1);
+ color:var(--gold2);
+ font-size:21px;
+}
+
+.add-btn:hover{
+ background:var(--gold);
+ color:#111;
+}
+
+/* CART DRAWER */
+
+.cart-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.7);
+ z-index:1998;
+ opacity:0;
+ visibility:hidden;
+ transition:.3s;
+}
+
+.cart-overlay.show{
+ opacity:1;
+ visibility:visible;
+}
+
+.cart-drawer{
+ position:fixed;
+ right:-460px;
+ top:0;
+ width:min(430px,100%);
+ height:100vh;
+ background:#101010;
+ z-index:1999;
+ border-left:1px solid var(--line);
+ transition:.35s;
+ display:flex;
+ flex-direction:column;
+}
+
+.cart-drawer.show{
+ right:0;
+}
+
+.cart-head{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+}
+
+.cart-head h3{
+ font-family:"Playfair Display",serif;
+ font-size:25px;
+}
+
+.close-cart{
+ background:none;
+ border:0;
+ color:#fff;
+ font-size:25px;
+}
+
+.cart-items{
+ flex:1;
+ overflow:auto;
+ padding:18px;
+}
+
+.empty-cart{
+ text-align:center;
+ color:#777;
+ padding:60px 20px;
+}
+
+.cart-item{
+ display:grid;
+ grid-template-columns:65px 1fr auto;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.cart-item img{
+ width:65px;
+ height:65px;
+ object-fit:cover;
+ border-radius:9px;
+}
+
+.cart-item h4{
+ font-size:14px;
+ margin-bottom:5px;
+}
+
+.cart-item small{
+ color:var(--gold2);
+}
+
+.qty{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ margin-top:8px;
+}
+
+.qty button{
+ width:25px;
+ height:25px;
+ border-radius:6px;
+ background:#1d1d1d;
+ color:#fff;
+ border:1px solid #333;
+}
+
+.remove{
+ background:none!important;
+ border:0!important;
+ color:#777!important;
+}
+
+.cart-footer{
+ padding:20px;
+ border-top:1px solid var(--line);
+}
+
+.total-row{
+ display:flex;
+ justify-content:space-between;
+ font-size:18px;
+ font-weight:800;
+ margin-bottom:15px;
+}
+
+.total-price{
+ color:var(--gold2);
+}
+
+.checkout-btn{
+ width:100%;
+}
+
+/* CHECKOUT */
+
+.checkout{
+ display:none;
+ margin-top:15px;
+}
+
+.checkout.show{
+ display:block;
+}
+
+.checkout input,
+.checkout select,
+.checkout textarea{
+ width:100%;
+ background:#181818;
+ color:#fff;
+ border:1px solid #333;
+ border-radius:8px;
+ padding:12px;
+ margin-bottom:10px;
+ outline:none;
+}
+
+.checkout textarea{
+ resize:vertical;
+ min-height:80px;
+}
+
+.order-type{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-bottom:10px;
+}
+
+.type-btn{
+ padding:11px;
+ background:#181818;
+ color:#aaa;
+ border:1px solid #333;
+ border-radius:8px;
+}
+
+.type-btn.active{
+ background:rgba(215,170,85,.15);
+ border-color:var(--gold);
+ color:var(--gold2);
+}
+
+/* PROMO */
+
+.promo{
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.45)),
+ url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85")
+ center/cover fixed;
+}
+
+.promo-box{
+ max-width:700px;
+}
+
+.promo h2{
+ font-family:"Playfair Display",serif;
+ font-size:65px;
+ line-height:1;
+ margin-bottom:20px;
+}
+
+.promo h2 span{
+ color:var(--gold2);
+}
+
+.promo p{
+ color:#bbb;
+ line-height:1.8;
+ margin-bottom:25px;
+}
+
+/* BOOK */
+
+.book-section{
+ background:#0a0a0a;
+ overflow:hidden;
+}
+
+.book-wrapper{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:20px;
+}
+
+.book{
+ width:min(900px,90vw);
+ height:550px;
+ position:relative;
+ perspective:1800px;
+}
+
+.book-page{
+ position:absolute;
+ inset:0;
+ background:
+ linear-gradient(135deg,#20180c,#0e0c08);
+ border:1px solid rgba(215,170,85,.4);
+ border-radius:8px;
+ box-shadow:0 25px 80px rgba(0,0,0,.7);
+ padding:50px;
+ display:none;
+ overflow:hidden;
+}
+
+.book-page.active{
+ display:block;
+ animation:pageIn .5s ease;
+}
+
+.book-page::before{
+ content:"";
+ position:absolute;
+ inset:15px;
+ border:1px solid rgba(215,170,85,.18);
+ pointer-events:none;
+}
+
+.book-page h3{
+ text-align:center;
+ color:var(--gold2);
+ font-family:"Playfair Display",serif;
+ font-size:35px;
+ margin-bottom:28px;
+}
+
+.book-page .book-sub{
+ text-align:center;
+ color:#9e9e9e;
+ margin-bottom:30px;
+}
+
+.book-menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px 40px;
+}
+
+.book-menu-item{
+ border-bottom:1px dashed rgba(215,170,85,.3);
+ padding-bottom:12px;
+}
+
+.book-menu-item strong{
+ display:flex;
+ justify-content:space-between;
+ font-family:"Playfair Display",serif;
+ color:#eee;
+}
+
+.book-menu-item span{
+ color:var(--gold2);
+}
+
+.book-menu-item small{
+ display:block;
+ color:#888;
+ margin-top:5px;
+ line-height:1.5;
+}
+
+.book-cover{
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+
+.book-cover .cup{
+ font-size:65px;
+ margin-bottom:20px;
+}
+
+.book-cover h2{
+ font-family:"Playfair Display",serif;
+ font-size:58px;
+ color:var(--gold2);
+}
+
+.book-cover p{
+ color:#999;
+ letter-spacing:5px;
+ margin-top:12px;
+}
+
+.book-nav{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:15px;
+ margin-top:25px;
+}
+
+.book-nav button{
+ width:48px;
+ height:42px;
+ border-radius:8px;
+ border:1px solid var(--gold);
+ background:#111;
+ color:var(--gold2);
+}
+
+.page-number{
+ color:#777;
+ font-size:13px;
+}
+
+@keyframes pageIn{
+ from{
+  opacity:0;
+  transform:rotateY(-15deg) scale(.98);
+ }
+ to{
+  opacity:1;
+  transform:none;
+ }
+}
+
+/* REVIEWS */
+
+.reviews{
+ background:#070707;
+}
+
+.review-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.review{
+ background:#111;
+ padding:25px;
+ border:1px solid rgba(255,255,255,.07);
+ border-radius:14px;
+}
+
+.stars{
+ color:var(--gold2);
+ margin-bottom:15px;
+ letter-spacing:3px;
+}
+
+.review p{
+ color:#aaa;
+ line-height:1.8;
+ margin-bottom:18px;
+}
+
+/* FOOTER */
+
+footer{
+ padding:50px 0 25px;
+ border-top:1px solid rgba(255,255,255,.07);
+ background:#030303;
+}
+
+.footer-grid{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:40px;
+}
+
+.footer-grid h3{
+ font-family:"Playfair Display",serif;
+ font-size:27px;
+ margin-bottom:12px;
+}
+
+.footer-grid h3 span{
+ color:var(--gold2);
+}
+
+.footer-grid p,
+.footer-grid a{
+ color:#777;
+ font-size:14px;
+ line-height:1.8;
+ display:block;
+}
+
+.copy{
+ border-top:1px solid rgba(255,255,255,.06);
+ text-align:center;
+ color:#555;
+ margin-top:35px;
+ padding-top:20px;
+ font-size:12px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+ position:fixed;
+ right:20px;
+ bottom:20px;
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ background:var(--green);
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ z-index:1000;
+ box-shadow:0 10px 30px rgba(37,211,102,.25);
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+ .menu-grid{
+  grid-template-columns:repeat(3,1fr);
+ }
+}
+
+@media(max-width:800px){
+
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:70px;
+  left:4%;
+  right:4%;
+  background:#111;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  flex-direction:column;
+ }
+
+ .nav-links.open{
+  display:flex;
+ }
+
+ .menu-toggle{
+  display:block;
+ }
+
+ .cart-button{
+  margin-left:auto;
+  margin-right:8px;
+ }
+
+ .menu-grid{
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ .book{
+  height:620px;
+ }
+
+ .book-page{
+  padding:35px 25px;
+ }
+
+ .book-menu{
+  grid-template-columns:1fr;
+  gap:13px;
+ }
+
+ .book-page h3{
+  font-size:29px;
+ }
+
+ .book-cover h2{
+  font-size:43px;
+ }
+
+ .review-grid{
+  grid-template-columns:1fr;
+ }
+
+ .footer-grid{
+  grid-template-columns:1fr;
+ }
+}
+
+@media(max-width:550px){
+
+ .hero{
+  min-height:650px;
+ }
+
+ .hero h1{
+  font-size:54px;
+ }
+
+ .menu-grid{
+  grid-template-columns:1fr;
+ }
+
+ .food-img{
+  height:230px;
+ }
+
+ .section-title h2{
+  font-size:40px;
+ }
+
+ .promo h2{
+  font-size:45px;
+ }
+
+ .book{
+  width:94vw;
+  height:600px;
+ }
+
+ .book-page{
+  padding:27px 20px;
+ }
+
+ .book-page::before{
+  inset:9px;
+ }
+
+ .book-menu-item strong{
+  font-size:14px;
+ }
+
+ .book-menu-item small{
+  font-size:11px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header class="nav" id="nav">
+ <div class="container nav-inner">
+
+  <a class="logo" href="#">
+   JECCGURLVAN <span>CAFFE</span>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+   <a href="#menu">Menu</a>
+   <a href="#promo">Promo</a>
+   <a href="#book">Buku Menu</a>
+   <a href="#reviews">Review</a>
+  </div>
+
+  <button class="cart-button" onclick="openCart()">
+   🛒 Keranjang
+   <span class="cart-count" id="cartCount">0</span>
+  </button>
+
+  <button class="menu-toggle" onclick="toggleNav()">☰</button>
+
+ </div>
+</header>
+
+
+<section class="hero">
+ <div class="container">
+  <div class="hero-content">
+
+   <div class="eyebrow">Welcome To Our Caffe</div>
+
+   <h1>
+    Good Food.<br>
+    <span>Good Coffee.</span><br>
+    Good Mood.
+   </h1>
+
+   <p>
+    Pesan makanan dan minuman favoritmu langsung dari website
+    JECCGURLVAN CAFFE. Pilih menu, masukkan keranjang,
+    lalu kirim pesanan ke WhatsApp tanpa perlu mengetik ulang.
+   </p>
+
+   <a href="#menu" class="btn btn-gold">
+    🍽️ Pesan Sekarang
+   </a>
+
+   <a href="#book" class="btn btn-outline">
+    📖 Buka Buku Menu
+   </a>
+
+  </div>
+ </div>
+</section>
+
+
+<section id="menu">
+
+ <div class="container">
+
+  <div class="section-title">
+   <div class="eyebrow">Order Online</div>
+   <h2>Our Menu</h2>
+   <p>Pilih menu favoritmu dan masukkan ke keranjang.</p>
+  </div>
+
+  <div class="search-box">
+   <input
+    type="search"
+    id="search"
+    placeholder="🔎 Cari kopi, burger, pasta, dessert..."
+    oninput="renderMenu()"
+   >
+  </div>
+
+  <div class="category-bar" id="categories"></div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+
+ </div>
+
+</section>
+
+
+<section class="promo" id="promo">
+ <div class="container">
+
+  <div class="promo-box">
+
+   <div class="eyebrow">Special Offer</div>
+
+   <h2>
+    Coffee + Cake<br>
+    <span>Perfect Combo.</span>
+   </h2>
+
+   <p>
+    Nikmati kopi favorit bersama dessert pilihan.
+    Tambahkan langsung dari menu dan checkout dalam satu pesanan.
+   </p>
+
+   <a href="#menu" class="btn btn-gold">
+    Lihat Menu
+   </a>
+
+  </div>
+
+ </div>
+</section>
+
+
+<section class="book-section" id="book">
+
+ <div class="container">
+
+  <div class="section-title">
+   <div class="eyebrow">Digital Menu</div>
+   <h2>Buku Menu Kami</h2>
+   <p>
+    Klik tombol kiri dan kanan untuk membuka halaman menu.
+   </p>
+  </div>
+
+  <div class="book-wrapper">
+
+   <div class="book" id="bookPages">
+
+    <div class="book-page active">
+     <div class="book-cover">
+      <div class="cup">☕</div>
+      <h2>JECCGURLVAN<br>CAFFE</h2>
+      <p>COFFEE • FOOD • GOOD VIBES</p>
+     </div>
+    </div>
+
+    <div class="book-page">
+     <h3>☕ Coffee</h3>
+     <div class="book-sub">Freshly brewed for your day</div>
+
+     <div class="book-menu">
+
+      <div class="book-menu-item">
+       <strong>Espresso <span>$3.00</span></strong>
+       <small>Rich espresso shot dengan aroma kuat.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Americano <span>$3.50</span></strong>
+       <small>Espresso dengan air panas yang smooth.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Cappuccino <span>$4.00</span></strong>
+       <small>Espresso dengan steamed milk dan foam.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Café Latte <span>$4.25</span></strong>
+       <small>Latte creamy dengan rasa lembut.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Mocha <span>$4.75</span></strong>
+       <small>Kopi dan chocolate dalam satu gelas.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Iced Latte <span>$4.25</span></strong>
+       <small>Latte dingin yang creamy dan refreshing.</small>
+      </div>
+
+     </div>
+    </div>
+
+    <div class="book-page">
+     <h3>🍔 Main Course</h3>
+     <div class="book-sub">Made fresh to order</div>
+
+     <div class="book-menu">
+
+      <div class="book-menu-item">
+       <strong>Classic Burger <span>$7.50</span></strong>
+       <small>Beef patty, cheese, lettuce dan sauce.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Premium Burger <span>$8.50</span></strong>
+       <small>Double beef dengan premium cheese.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Chicken Burger <span>$7.90</span></strong>
+       <small>Crispy chicken dengan signature sauce.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Creamy Pasta <span>$8.90</span></strong>
+       <small>Pasta creamy parmesan dan herbs.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Chicken Rice Bowl <span>$7.90</span></strong>
+       <small>Rice bowl dengan chicken dan fresh vegetables.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Beef Rice Bowl <span>$8.90</span></strong>
+       <small>Beef slice dengan sauce special.</small>
+      </div>
+
+     </div>
+    </div>
+
+    <div class="book-page">
+     <h3>🍰 Dessert</h3>
+     <div class="book-sub">Sweet ending for your meal</div>
+
+     <div class="book-menu">
+
+      <div class="book-menu-item">
+       <strong>Chocolate Cake <span>$5.00</span></strong>
+       <small>Rich chocolate cake yang lembut.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Cheesecake <span>$5.50</span></strong>
+       <small>Classic creamy cheesecake.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Tiramisu <span>$5.90</span></strong>
+       <small>Italian dessert dengan coffee flavor.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Waffle <span>$4.90</span></strong>
+       <small>Waffle crispy dengan topping pilihan.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Ice Cream <span>$3.90</span></strong>
+       <small>Vanilla, chocolate atau strawberry.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Donut <span>$3.50</span></strong>
+       <small>Fresh donut dengan glaze.</small>
+      </div>
+
+     </div>
+    </div>
+
+    <div class="book-page">
+     <h3>🍹 Drinks</h3>
+     <div class="book-sub">Refresh your mood</div>
+
+     <div class="book-menu">
+
+      <div class="book-menu-item">
+       <strong>Fresh Orange <span>$3.50</span></strong>
+       <small>Fresh orange juice.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Lemon Tea <span>$3.00</span></strong>
+       <small>Tea dengan fresh lemon.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Berry Mocktail <span>$5.00</span></strong>
+       <small>Fresh berries dan sparkling drink.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Mango Yakult <span>$4.75</span></strong>
+       <small>Mango fresh dengan Yakult.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Chocolate Frappe <span>$5.25</span></strong>
+       <small>Chocolate frappe creamy.</small>
+      </div>
+
+      <div class="book-menu-item">
+       <strong>Matcha Latte <span>$4.90</span></strong>
+       <small>Premium matcha dengan creamy milk.</small>
+      </div>
+
+     </div>
+    </div>
+
+   </div>
+
+  </div>
+
+  <div class="book-nav">
+
+   <button onclick="previousPage()">←</button>
+
+   <span class="page-number">
+    Halaman <b id="pageNumber">1</b> / 5
+   </span>
+
+   <button onclick="nextPage()">→</button>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<section class="reviews" id="reviews">
+
+ <div class="container">
+
+  <div class="section-title">
+   <div class="eyebrow">Testimonials</div>
+   <h2>Customer Reviews</h2>
+  </div>
+
+  <div class="review-grid">
+
+   <div class="review">
+    <div class="stars">★★★★★</div>
+    <p>
+     Kopinya enak banget. Pesan lewat website juga gampang,
+     tinggal pilih menu lalu langsung kirim WhatsApp.
+    </p>
+    <strong>— Andi</strong>
+   </div>
+
+   <div class="review">
+    <div class="stars">★★★★★</div>
+    <p>
+     Menu banyak dan tampilannya jelas. Burger dan iced latte
+     jadi favorit saya.
+    </p>
+    <strong>— Sarah</strong>
+   </div>
+
+   <div class="review">
+    <div class="stars">★★★★★</div>
+    <p>
+     Bukunya keren, seperti menu café sungguhan.
+     Tempatnya juga nyaman.
+    </p>
+    <strong>— Rizky</strong>
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<footer>
+
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div>
+    <h3>JECCGURLVAN <span>CAFFE</span></h3>
+    <p>
+     Coffee, food and good vibes.
+     Pesan makanan favoritmu langsung dari website.
+    </p>
+   </div>
+
+   <div>
+    <h3>Menu</h3>
+    <a href="#menu">Coffee</a>
+    <a href="#menu">Food</a>
+    <a href="#menu">Dessert</a>
+    <a href="#book">Buku Menu</a>
+   </div>
+
+   <div>
+    <h3>Contact</h3>
+    <p>📍 Phnom Penh</p>
+    <p>📞 +855 00 000 000</p>
+    <p>🕐 08:00 - 22:00</p>
+   </div>
+
+  </div>
+
+  <div class="copy">
+   © <span id="year"></span> JECCGURLVAN CAFFE
+  </div>
+
+ </div>
+
+</footer>
+
+
+<!-- CART -->
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+
+ <div class="cart-head">
+  <h3>🛒 Pesanan</h3>
+  <button class="close-cart" onclick="closeCart()">×</button>
+ </div>
+
+ <div class="cart-items" id="cartItems"></div>
+
+ <div class="cart-footer">
+
+  <div class="total-row">
+   <span>Total</span>
+   <span class="total-price" id="cartTotal">$0.00</span>
+  </div>
+
+  <button
+   class="btn btn-gold checkout-btn"
+   onclick="showCheckout()">
+   Lanjut Checkout
+  </button>
+
+  <div class="checkout" id="checkout">
+
+   <input
+    id="customerName"
+    placeholder="Nama pelanggan"
+   >
+
+   <input
+    id="customerPhone"
+    placeholder="Nomor WhatsApp"
+    type="tel"
+   >
+
+   <input
+    id="customerAddress"
+    placeholder="Alamat pelanggan"
+   >
+
+   <div class="order-type">
+
+    <button
+     class="type-btn active"
+     id="dineBtn"
+     onclick="setOrderType('Dine-in')">
+     🍽️ Dine-in
+    </button>
+
+    <button
+     class="type-btn"
+     id="takeBtn"
+     onclick="setOrderType('Takeaway')">
+     🥡 Takeaway
+    </button>
+
+   </div>
+
+   <input
+    id="tableNumber"
+    placeholder="Nomor meja (untuk Dine-in)"
+   >
+
+   <textarea
+    id="orderNote"
+    placeholder="Catatan pesanan..."
+   ></textarea>
+
+   <button
+    class="btn btn-gold checkout-btn"
+    onclick="sendOrder()">
+    📲 KIRIM PESANAN VIA WHATSAPP
+   </button>
+
+  </div>
+
+ </div>
+
+</aside>
+
+
+<a
+ class="whatsapp"
+ href="https://wa.me/85500000000"
+ target="_blank">
+ ☎
+</a>
+
+
+<script>
+
+/* =====================================
+   PENGATURAN CAFÉ
+===================================== */
+
+const WHATSAPP_NUMBER = "85500000000";
+
+
+/* =====================================
+   DATA MENU
+===================================== */
+
+const menu = [
+
+ {
+  id:1,
+  name:"Espresso",
+  category:"Coffee",
+  price:3,
+  image:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85",
+  desc:"Espresso rich dengan aroma kuat.",
+  best:true
+ },
+
+ {
+  id:2,
+  name:"Americano",
+  category:"Coffee",
+  price:3.5,
+  image:"https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85",
+  desc:"Espresso dengan air panas yang smooth."
+ },
+
+ {
+  id:3,
+  name:"Cappuccino",
+  category:"Coffee",
+  price:4,
+  image:"https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=85",
+  desc:"Espresso, milk dan foam lembut.",
+  best:true
+ },
+
+ {
+  id:4,
+  name:"Café Latte",
+  category:"Coffee",
+  price:4.25,
+  image:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=85",
+  desc:"Creamy latte dengan rasa lembut."
+ },
+
+ {
+  id:5,
+  name:"Mocha",
+  category:"Coffee",
+  price:4.75,
+  image:"https://images.unsplash.com/photo-1578374173707-9d1b7c3f8e8b?auto=format&fit=crop&w=800&q=85",
+  desc:"Coffee dan chocolate yang balance."
+ },
+
+ {
+  id:6,
+  name:"Iced Latte",
+  category:"Coffee",
+  price:4.25,
+  image:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85",
+  desc:"Latte dingin creamy.",
+  best:true
+ },
+
+ {
+  id:7,
+  name:"Matcha Latte",
+  category:"Non-Coffee",
+  price:4.9,
+  image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85",
+  desc:"Premium matcha dengan milk."
+ },
+
+ {
+  id:8,
+  name:"Chocolate Frappe",
+  category:"Non-Coffee",
+  price:5.25,
+  image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85",
+  desc:"Chocolate frappe creamy."
+ },
+
+ {
+  id:9,
+  name:"Fresh Orange",
+  category:"Drinks",
+  price:3.5,
+  image:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=85",
+  desc:"Fresh orange juice."
+ },
+
+ {
+  id:10,
+  name:"Lemon Tea",
+  category:"Drinks",
+  price:3,
+  image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=85",
+  desc:"Tea dengan fresh lemon."
+ },
+
+ {
+  id:11,
+  name:"Berry Mocktail",
+  category:"Drinks",
+  price:5,
+  image:"https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=85",
+  desc:"Fresh berries dan sparkling drink."
+ },
+
+ {
+  id:12,
+  name:"Mango Yakult",
+  category:"Drinks",
+  price:4.75,
+  image:"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=800&q=85",
+  desc:"Mango fresh dengan Yakult."
+ },
+
+ {
+  id:13,
+  name:"Classic Burger",
+  category:"Burger",
+  price:7.5,
+  image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85",
+  desc:"Beef patty, cheese dan sauce.",
+  best:true
+ },
+
+ {
+  id:14,
+  name:"Premium Burger",
+  category:"Burger",
+  price:8.5,
+  image:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=85",
+  desc:"Double beef premium cheese."
+ },
+
+ {
+  id:15,
+  name:"Chicken Burger",
+  category:"Burger",
+  price:7.9,
+  image:"https://images.unsplash.com/photo-1615297928064-24977384d0d9?auto=format&fit=crop&w=800&q=85",
+  desc:"Crispy chicken dan signature sauce."
+ },
+
+ {
+  id:16,
+  name:"Creamy Pasta",
+  category:"Pasta",
+  price:8.9,
+  image:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=85",
+  desc:"Creamy parmesan dan herbs.",
+  best:true
+ },
+
+ {
+  id:17,
+  name:"Spaghetti Bolognese",
+  category:"Pasta",
+  price:8.5,
+  image:"https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?auto=format&fit=crop&w=800&q=85",
+  desc:"Classic beef bolognese."
+ },
+
+ {
+  id:18,
+  name:"Chicken Rice Bowl",
+  category:"Rice",
+  price:7.9,
+  image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=85",
+  desc:"Rice bowl dengan chicken."
+ },
+
+ {
+  id:19,
+  name:"Beef Rice Bowl",
+  category:"Rice",
+  price:8.9,
+  image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=85",
+  desc:"Beef slice dengan special sauce."
+ },
+
+ {
+  id:20,
+  name:"Chicken Wings",
+  category:"Snacks",
+  price:6.5,
+  image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=85",
+  desc:"Crispy chicken wings."
+ },
+
+ {
+  id:21,
+  name:"French Fries",
+  category:"Snacks",
+  price:4,
+  image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=85",
+  desc:"Crispy fries dengan sauce."
+ },
+
+ {
+  id:22,
+  name:"Garlic Bread",
+  category:"Snacks",
+  price:3.9,
+  image:"https://images.unsplash.com/photo-1573140401552-3fab0b24306f?auto=format&fit=crop&w=800&q=85",
+  desc:"Garlic bread buttery."
+ },
+
+ {
+  id:23,
+  name:"Chocolate Cake",
+  category:"Dessert",
+  price:5,
+  image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85",
+  desc:"Rich chocolate cake.",
+  best:true
+ },
+
+ {
+  id:24,
+  name:"Cheesecake",
+  category:"Dessert",
+  price:5.5,
+  image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=85",
+  desc:"Classic creamy cheesecake."
+ },
+
+ {
+  id:25,
+  name:"Tiramisu",
+  category:"Dessert",
+  price:5.9,
+  image:"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=85",
+  desc:"Italian coffee dessert."
+ },
+
+ {
+  id:26,
+  name:"Waffle",
+  category:"Dessert",
+  price:4.9,
+  image:"https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=85",
+  desc:"Crispy waffle dengan topping."
+ },
+
+ {
+  id:27,
+  name:"Ice Cream",
+  category:"Dessert",
+  price:3.9,
+  image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85",
+  desc:"Vanilla, chocolate atau strawberry."
+ },
+
+ {
+  id:28,
+  name:"Golden Donut",
+  category:"Bakery",
+  price:3.5,
+  image:"https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85",
+  desc:"Fresh donut dengan glaze."
+ },
+
+ {
+  id:29,
+  name:"Croissant",
+  category:"Bakery",
+  price:3.75,
+  image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=85",
+  desc:"Butter croissant fresh."
+ },
+
+ {
+  id:30,
+  name:"Avocado Toast",
+  category:"Healthy",
+  price:6.9,
+  image:"https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=800&q=85",
+  desc:"Avocado fresh dengan toast."
+ }
+
+];
+
+
+/* =====================================
+   STATE
+===================================== */
+
+let cart = [];
+let activeCategory = "All";
+let orderType = "Dine-in";
+
+
+/* =====================================
+   CATEGORIES
+===================================== */
+
+const categories = [
+ "All",
+ "Coffee",
+ "Non-Coffee",
+ "Drinks",
+ "Burger",
+ "Pasta",
+ "Rice",
+ "Snacks",
+ "Dessert",
+ "Bakery",
+ "Healthy"
+];
+
+function renderCategories(){
+
+ const box = document.getElementById("categories");
+
+ box.innerHTML = categories.map(category => `
+  <button
+   class="category ${category===activeCategory?"active":""}"
+   onclick="setCategory('${category}')">
+   ${category}
+  </button>
+ `).join("");
+
+}
+
+function setCategory(category){
+
+ activeCategory = category;
+
+ renderCategories();
+ renderMenu();
+
+}
+
+
+/* =====================================
+   MENU RENDER
+===================================== */
+
+function renderMenu(){
+
+ const grid = document.getElementById("menuGrid");
+ const search = document
+  .getElementById("search")
+  .value
+  .toLowerCase();
+
+ const filtered = menu.filter(item => {
+
+  const categoryMatch =
+   activeCategory === "All" ||
+   item.category === activeCategory;
+
+  const searchMatch =
+   item.name.toLowerCase().includes(search) ||
+   item.category.toLowerCase().includes(search);
+
+  return categoryMatch && searchMatch;
+
+ });
+
+ grid.innerHTML = filtered.map(item => `
+
+  <article class="food-card">
+
+   <div class="food-img">
+
+    <img
+     src="${item.image}"
+     alt="${item.name}"
+     loading="lazy">
+
+    ${item.best ? `<span class="badge">BEST SELLER</span>` : ""}
+
+   </div>
+
+   <div class="food-info">
+
+    <h3>${item.name}</h3>
+
+    <p>${item.desc}</p>
+
+    <div class="food-bottom">
+
+     <span class="price">
+      $${item.price.toFixed(2)}
+     </span>
+
+     <button
+      class="add-btn"
+      onclick="addToCart(${item.id})">
+      +
+     </button>
+
+    </div>
+
+   </div>
+
+  </article>
+
+ `).join("");
+
+}
+
+
+/* =====================================
+   CART
+===================================== */
+
+function addToCart(id){
+
+ const item = menu.find(x => x.id === id);
+
+ const existing = cart.find(x => x.id === id);
+
+ if(existing){
+  existing.qty++;
+ }else{
+  cart.push({
+   ...item,
+   qty:1
+  });
+ }
+
+ updateCart();
+
+ openCart();
+
+}
+
+
+function increase(id){
+
+ const item = cart.find(x => x.id === id);
+
+ if(item){
+  item.qty++;
+ }
+
+ updateCart();
+
+}
+
+
+function decrease(id){
+
+ const item = cart.find(x => x.id === id);
+
+ if(!item) return;
+
+ item.qty--;
+
+ if(item.qty <= 0){
+  cart = cart.filter(x => x.id !== id);
+ }
+
+ updateCart();
+
+}
+
+
+function removeItem(id){
+
+ cart = cart.filter(x => x.id !== id);
+
+ updateCart();
+
+}
+
+
+function updateCart(){
+
+ const box = document.getElementById("cartItems");
+
+ const count = cart.reduce(
+  (total,item) => total + item.qty,
+  0
+ );
+
+ document.getElementById("cartCount").textContent = count;
+
+ if(!cart.length){
+
+  box.innerHTML = `
+   <div class="empty-cart">
+    🛒<br><br>
+    Keranjang masih kosong.<br>
+    Silakan pilih menu terlebih dahulu.
+   </div>
+  `;
+
+ }else{
+
+  box.innerHTML = cart.map(item => `
+
+   <div class="cart-item">
+
+    <img
+     src="${item.image}"
+     alt="${item.name}">
+
+    <div>
+
+     <h4>${item.name}</h4>
+
+     <small>
+      $${item.price.toFixed(2)}
+     </small>
+
+     <div class="qty">
+
+      <button onclick="decrease(${item.id})">
+       −
+      </button>
+
+      <b>${item.qty}</b>
+
+      <button onclick="increase(${item.id})">
+       +
+      </button>
+
+     </div>
+
+    </div>
+
+    <button
+     class="remove"
+     onclick="removeItem(${item.id})">
+     ×
+    </button>
+
+   </div>
+
+  `).join("");
+
+ }
+
+ const total = cart.reduce(
+  (sum,item) => sum + item.price * item.qty,
+  0
+ );
+
+ document.getElementById("cartTotal").textContent =
+  "$" + total.toFixed(2);
+
+}
+
+
+function openCart(){
+
+ document
+  .getElementById("cartDrawer")
+  .classList.add("show");
+
+ document
+  .getElementById("cartOverlay")
+  .classList.add("show");
+
+}
+
+
+function closeCart(){
+
+ document
+  .getElementById("cartDrawer")
+  .classList.remove("show");
+
+ document
+  .getElementById("cartOverlay")
+  .classList.remove("show");
+
+}
+
+
+function showCheckout(){
+
+ if(!cart.length){
+  alert("Keranjang masih kosong.");
+  return;
+ }
+
+ document
+  .getElementById("checkout")
+  .classList.add("show");
+
+}
+
+
+function setOrderType(type){
+
+ orderType = type;
+
+ document
+  .getElementById("dineBtn")
+  .classList.toggle(
+   "active",
+   type === "Dine-in"
+  );
+
+ document
+  .getElementById("takeBtn")
+  .classList.toggle(
+   "active",
+   type === "Takeaway"
+  );
+
+ document
+  .getElementById("tableNumber")
+  .style.display =
+   type === "Dine-in"
+   ? "block"
+   : "none";
+
+}
+
+
+/* =====================================
+   SEND WHATSAPP
+===================================== */
+
+function sendOrder(){
+
+ if(!cart.length){
+  alert("Keranjang kosong.");
+  return;
+ }
+
+ const name =
+  document.getElementById("customerName").value.trim();
+
+ const phone =
+  document.getElementById("customerPhone").value.trim();
+
+ const addressEl =
+  document.getElementById("customerAddress");
+
+ const address =
+  addressEl ? addressEl.value.trim() : "";
+
+ const table =
+  document.getElementById("tableNumber").value.trim();
+
+ const note =
+  document.getElementById("orderNote").value.trim();
+
+ if(!name){
+  alert("Silakan isi nama pelanggan.");
+  return;
+ }
+
+ if(!phone){
+  alert("Silakan isi nomor WhatsApp.");
+  return;
+ }
+
+ if(!address){
+  alert("Silakan isi alamat pelanggan.");
+  return;
+ }
+
+ if(orderType === "Dine-in" && !table){
+  alert("Silakan isi nomor meja.");
+  return;
+ }
+
+ let total = 0;
+
+ let message =
+  "Halo JECCGURLVAN CAFFE 👋\n\n" +
+  "Saya ingin melakukan pemesanan:\n\n";
+
+ cart.forEach(item => {
+
+  const subtotal =
+   item.price * item.qty;
+
+  total += subtotal;
+
+  message +=
+   "• " +
+   item.name +
+   " x" +
+   item.qty +
+   " = $" +
+   subtotal.toFixed(2) +
+   "\n";
+
+ });
+
+ message +=
+  "\n💰 TOTAL: $" +
+  total.toFixed(2) +
+  "\n\n" +
+
+  "👤 Nama: " +
+  name +
+  "\n" +
+
+  "📱 WhatsApp: " +
+  phone +
+  "\n" +
+
+  "📍 Alamat: " +
+  address +
+  "\n" +
+
+  "🍽️ Tipe: " +
+  orderType +
+  "\n";
+
+ if(orderType === "Dine-in"){
+  message +=
+   "🪑 Meja: " +
+   table +
+   "\n";
+ }
+
+ if(note){
+  message +=
+   "📝 Catatan: " +
+   note +
+   "\n";
+ }
+
+ message +=
+  "\nMohon dikonfirmasi. Terima kasih 🙏";
+
+ /*
+  * Simpan ke Neon melalui backend Next.js.
+  * Satu checkout dibuat menjadi satu order per produk,
+  * sehingga admin dapat melihat foto, harga dan jumlah setiap produk.
+  */
+ const saveOrders = Promise.all(
+  cart.map(item =>
+   fetch("/api/orders", {
+    method:"POST",
+    headers:{
+     "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+     customer_name:name,
+     phone:phone,
+     address:address +
+       (orderType === "Dine-in" ? " | Meja: " + table : "") +
+       (note ? " | Catatan: " + note : ""),
+     product_name:item.name,
+     product_image:item.image,
+     price:item.price,
+     quantity:item.qty,
+     total:item.price * item.qty
+    })
+   }).then(async response => {
+    const data = await response.json();
+    if(!response.ok){
+     throw new Error(data.error || "Gagal menyimpan pesanan");
+    }
+    return data;
+   })
+  )
+ );
+
+ saveOrders
+  .then(() => {
+
+   const url =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+   window.open(url,"_blank");
+
+   alert("Pesanan berhasil dicatat. Admin sudah menerima pesanan.");
+
+   cart = [];
+   updateCart();
+
+  })
+  .catch(error => {
+
+   console.error(error);
+
+   alert(
+    "Pesanan belum tersimpan ke admin.\n\n" +
+    "Periksa koneksi API / DATABASE_URL lalu coba lagi."
+   );
+
+  });
+
+}
+
+
+/* =====================================
+   BOOK MENU
+===================================== */
+
+let currentPage = 0;
+
+const pages =
+ document.querySelectorAll(".book-page");
+
+function showPage(){
+
+ pages.forEach((page,index) => {
+
+  page.classList.toggle(
+   "active",
+   index === currentPage
+  );
+
+ });
+
+ document.getElementById("pageNumber")
+  .textContent = currentPage + 1;
+
+}
+
+function nextPage(){
+
+ if(currentPage < pages.length - 1){
+  currentPage++;
+  showPage();
+ }
+
+}
+
+function previousPage(){
+
+ if(currentPage > 0){
+  currentPage--;
+  showPage();
+ }
+
+}
+
+
+/* =====================================
+   MOBILE NAV
+===================================== */
+
+function toggleNav(){
+
+ document
+  .getElementById("navLinks")
+  .classList.toggle("open");
+
+}
+
+
+/* =====================================
+   NAV SCROLL
+===================================== */
+
+window.addEventListener("scroll",()=>{
+
+ document
+  .getElementById("nav")
+  .classList.toggle(
+   "scrolled",
+   window.scrollY > 40
+  );
+
+});
+
+
+/* =====================================
+   INITIAL
+===================================== */
+
+renderCategories();
+renderMenu();
+updateCart();
+setOrderType("Dine-in");
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
